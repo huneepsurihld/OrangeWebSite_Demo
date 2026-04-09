@@ -1,0 +1,41 @@
+{
+  "name": "opensourcewebsite",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+  "test": "npx playwright test",
+
+  "test:qa": "set ENV=qa && npx playwright test",
+  "test:staging": "set ENV=staging && npx playwright test",
+  "test:prod": "set ENV=prod && npx playwright test",
+  "sanity": "npx playwright test --grep @Sanity",
+
+  "allure:clean": "rimraf allure-results allure-report",
+  "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+  "allure:open": "allure open ./allure-report",
+  "test:allure": "npm run allure:clean && npx playwright test && npm run allure:generate",
+
+  "test:qa:allure": "set ENV=qa && npm run test:allure",
+  "test:staging:allure": "set ENV=staging && npm run test:allure",
+  "test:prod:allure": "set ENV=prod && npm run test:allure"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^25.0.10",
+    "allure-commandline": "^2.36.0",
+    "allure-playwright": "^3.4.5",
+    "rimraf": "^6.1.3"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "winston": "^3.19.0"
+  }
+}

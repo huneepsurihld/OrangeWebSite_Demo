@@ -1,0 +1,14 @@
+{
+    "FName"     :   "Honey",
+    "LName"     :   "Suri",
+    "Vacancy"   :   "Senior QA Lead",
+    "Email"     :   "test@automation.com",
+    "Contactnumber"    :   "0123456789",
+    "Keywords"  :   "Automation",
+    "Day"       :   "22",
+    "Month"     :   "May",
+    "Year"      :   "2026",
+    "CVLocation":   "Files/TestCV.docx",
+    "JobTitle"  :   "QA Lead",
+    "Status"    :   "Application Initiated"
+}

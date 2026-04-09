@@ -1,53 +1,76 @@
+import { test, expect } from "../../Utils/baseTest";
 import { PomManager } from "../../Pages/PomManager";
-import {test,expect,request} from "@playwright/test";
-import {Assertions} from "../../Assertions/Assertions"
-import loginData from "../../Dataset/loginDetails.json" assert {type:"json"}
-import urlData from "../../Dataset/url.json"
+import loginData from "../../Dataset/loginDetails.json" assert { type: "json" };
+import urlData from "../../Dataset/url.json" assert { type: "json" };
 
-let login
-let check
+test.beforeEach(async ({ page }) => {
+  await page.goto("web/index.php/auth/login");
+  await page.waitForLoadState("domcontentloaded");
+});
 
-test.beforeEach(async ({page})=>
-    {
-    const pom=new PomManager(page)
-    login=pom.loginObject()
-    check=new Assertions(page)
-    await login.openLoginPage()
-    })
 
-test("@Sanity@Regression Login",async ({page})=>
-{   
-    await login.doLogin(loginData.username,loginData.password)
-    await expect(page).toHaveURL(/dashboard\/index/)   
-   
-})
+test("@Sanity @Regression Login", async ({ page, logger }, testInfo) => {
+  logger.info(`Started: ${testInfo.title}`);
 
-test("@Regression HyperLinkTest",async ({context})=>
-    {   
-        const [newPage]= await Promise.all
-        ([
-            context.waitForEvent("page"),
-            login.linkCheck()
-        ])
-       await expect(newPage).toHaveURL(/orangehrm\.com/)
-          
-    })
+  const pom = new PomManager(page, logger);
+  const login = pom.loginObject();
 
-test("@Regression forgotPasswordTest",async ({page})=>
-{
-    await login.forgotPassword()
-    await expect(page).toHaveURL(/requestPasswordResetCode/)
-})    
+  await login.doLogin(loginData.username, loginData.password);
+  await expect(page).toHaveURL(/dashboard\/index/);
 
-test("@Sanity pagelinksValidation",async({page,request}, testInfo )=>
-{   const pom=new PomManager(page,request);
-    const pageLink=pom.PageLinkValidatorObject(testInfo.title)
-    await pageLink.validateLinksOnPage(urlData.Loginurl)
-})
+  logger.info("Login successful");
+});
 
-test("@Sanity pageImageValidation",async ({page,request}, testInfo)=>
-{
-    const pom=new PomManager(page,request)
-    const imageValidator= pom.PageImagecheckerObject(testInfo.title)
-    await imageValidator.imageValidator(urlData.Loginurl)
-})
+
+test("@Regression HyperLinkTest", async ({ context, page, logger }, testInfo) => {
+  logger.info(`Started: ${testInfo.title}`);
+
+  const pom = new PomManager(page, logger);
+  const login = pom.loginObject();
+
+  const [newPage] = await Promise.all([
+    context.waitForEvent("page"),
+    login.linkCheck(),
+  ]);
+
+  await expect(newPage).toHaveURL(/orangehrm\.com/);
+
+  logger.info("Hyperlink validation successful");
+});
+
+
+test("@Regression forgotPasswordTest", async ({ page, logger }, testInfo) => {
+  logger.info(`Started: ${testInfo.title}`);
+
+  const pom = new PomManager(page, logger);
+  const login = pom.loginObject();
+
+  await login.forgotPassword();
+  await expect(page).toHaveURL(/requestPasswordResetCode/);
+
+  logger.info("Forgot password navigation successful");
+});
+
+
+test("@Sanity pagelinksValidation", async ({ page, request, logger }, testInfo) => {
+  logger.info(`Started: ${testInfo.title}`);
+
+  const pom = new PomManager(page, logger, request, testInfo.title);
+  const pageLink = pom.PageLinkValidatorObject();
+
+  await pageLink.validateLinksOnPage(urlData.Loginurl);
+
+  logger.info("Page links validated");
+});
+
+
+test("@Sanity pageImageValidation", async ({ page, request, logger }, testInfo) => {
+  logger.info(`Started: ${testInfo.title}`);
+
+  const pom = new PomManager(page, logger, request, testInfo.title);
+  const imageValidator = pom.PageImagecheckerObject();
+
+  await imageValidator.imageValidator(urlData.Loginurl);
+
+  logger.info("Image validation completed");
+});

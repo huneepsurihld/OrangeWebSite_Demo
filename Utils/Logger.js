@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import winston from "winston";
+import {ENV, envConfig} from "../config/env.js"
 
 export function createLog(testname) {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -11,7 +12,7 @@ export function createLog(testname) {
   }
 
   const safeTestName = testname.replace(/\s+/g, "_");
-  const filePath = path.join(logDir, `${safeTestName}_${timestamp}.log`);
+  const filePath = path.join(logDir, `${ENV}_${safeTestName}_${timestamp}.log`);
 
   const logger = winston.createLogger({
     level: "info",
@@ -29,7 +30,7 @@ export function createLog(testname) {
     transports: [
       new winston.transports.File({ filename: filePath }),
       new winston.transports.File({
-        filename: path.join(logDir, "full-run.log"),
+        filename: path.join(logDir, `${ENV}_full-run.log`),
       }),
       new winston.transports.Console(),
     ],

@@ -61,7 +61,7 @@ export default defineConfig({
       name: 'chromium',
       testDir:"./tests/e2e",
       use: { ...devices['Desktop Chrome'],
-      storageState: ".auth/admin.json",  
+      storageState: `.auth/${ENV}_admin.json`,  
        },
        dependencies:["setup"]
     },
@@ -70,7 +70,7 @@ export default defineConfig({
       name: 'firefox',
       testDir:"./tests/e2e",
       use: { ...devices['Desktop Firefox'],
-      storageState: ".auth/admin.json",
+      storageState: `.auth/${ENV}_admin.json`,
        },
        dependencies:["setup"]
     },
@@ -79,7 +79,7 @@ export default defineConfig({
       name: 'webkit',
       testDir:"./tests/e2e",
       use: { ...devices['Desktop Safari'],
-      storageState: ".auth/admin.json",  
+      storageState: `.auth/${ENV}_admin.json`,  
        },
        dependencies:["setup"]
     },

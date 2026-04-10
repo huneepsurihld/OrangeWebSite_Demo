@@ -1,4 +1,5 @@
-import { test, expect } from "../../Utils/RecruitPageCustomFixture";
+import { test } from "../../Utils/RecruitPageCustomFixture";
+import { expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
     await page.goto("dashboard/index");

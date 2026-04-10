@@ -1,4 +1,5 @@
-import { test, expect } from "../../Utils/baseTest";
+import { test } from "../../Utils/baseTest";
+import {expect} from "@playwright/test"
 import { PomManager } from "../../Pages/PomManager";
 import loginData from "../../Dataset/loginDetails.json" assert { type: "json" };
 import urlData from "../../Dataset/url.json" assert { type: "json" };
@@ -27,7 +28,7 @@ test("@Regression HyperLinkTest", async ({ context, page, logger }, testInfo) =>
 
   const pom = new PomManager(page, logger);
   const login = pom.loginObject();
-
+  await login.openLoginPage()
   const [newPage] = await Promise.all([
     context.waitForEvent("page"),
     login.linkCheck(),
@@ -69,6 +70,7 @@ test("@Sanity pageImageValidation", async ({ page, request, logger }, testInfo) 
 
   const pom = new PomManager(page, logger, request, testInfo.title);
   const imageValidator = pom.PageImagecheckerObject();
+  imageValidator.request=request
 
   await imageValidator.imageValidator(urlData.Loginurl);
 

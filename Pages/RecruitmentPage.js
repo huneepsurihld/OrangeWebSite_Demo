@@ -73,11 +73,11 @@ export class RecruitmentPage extends WebBasePage
         await this.browseBtn.setInputFiles(CanDetails.CVLocation)
         await this.pickDate()
         await Promise.all
-        ([this.saveBtn.click(),
-        this.page.waitForNavigation()
+        ([this.page.waitForURL(/addCandidate\/\d+/),
+         this.saveBtn.click()
         ])
         await expect(this.canName).toHaveText(`${CanDetails.FName} ${CanDetails.LName}`)
-        await expect(this.page).toHaveURL(/viewCandidate/)
+        await expect(this.page).toHaveURL(/addCandidate\/\d+/);
       
     }
 
@@ -105,8 +105,8 @@ export class RecruitmentPage extends WebBasePage
         const rowCount = await this.tableRow.count()
         console.log(columnCount)
         const headers = await this.tableColumn.allTextContents();
-        expect(headers).toContain("Candidate");
-        expect(headers).toContain("Vacancy");
+        await expect(this.tableColumn.filter({ hasText: "Candidate" })).toBeVisible();
+        await expect(this.tableColumn.filter({ hasText: "Vacancy" })).toBeVisible();
     }
 
     async searchCandidate()
@@ -120,10 +120,9 @@ export class RecruitmentPage extends WebBasePage
         await this.searchName.type(CanDetails.FName)
         await this.page.getByRole("option",{name:CanDetails.FName}).first().click()
         await this.pickDate(this.searchFromData)
-        await Promise.all([
-        this.page.waitForResponse(resp => resp.url().includes("search") && resp.status() === 200),
-        this.searchBtn.click()
-    ]);
+        await this.searchBtn.click()
+        await expect(this.tableRow.first()).toBeVisible();
+    
         await expect(this.tableRow.first()).toBeVisible();   
         const searchRow=this.tableRow.nth(1)
         const searchCell=searchRow.getByRole("cell").nth(2)

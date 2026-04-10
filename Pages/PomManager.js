@@ -47,13 +47,13 @@ export class PomManager
         return new DateSelector(this.page,this.logger)
     }
 
-    PageLinkValidatorObject(testName)
+    PageLinkValidatorObject()
     {
-        return new PageLinkValidator(this.page,this.request,testName)
+        return new PageLinkValidator(this.page,this.logger,this.request)
     }
 
-    PageImagecheckerObject(testName)
+    PageImagecheckerObject()
     {
-        return new PageImageValidator(this.page,this.request,testName)
+        return new PageImageValidator(this.page,this.logger, this.request)
     }
 }

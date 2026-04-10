@@ -7,22 +7,43 @@
     "test": "tests"
   },
   "scripts": {
-  "test": "npx playwright test",
+    "test": "npx playwright test",
 
-  "test:qa": "set ENV=qa && npx playwright test",
-  "test:staging": "set ENV=staging && npx playwright test",
-  "test:prod": "set ENV=prod && npx playwright test",
-  "sanity": "npx playwright test --grep @Sanity",
+    "test:qa": "set ENV=qa && npm run test",
+    "test:staging": "set ENV=staging && npm run test",
+    "test:prod": "set ENV=prod && npm run test",
 
-  "allure:clean": "rimraf allure-results allure-report",
-  "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
-  "allure:open": "allure open ./allure-report",
-  "test:allure": "npm run allure:clean && npx playwright test && npm run allure:generate",
+    "sanity": "npx playwright test --grep @Sanity",
+    "regression": "npx playwright test --grep @Regression",
 
-  "test:qa:allure": "set ENV=qa && npm run test:allure",
-  "test:staging:allure": "set ENV=staging && npm run test:allure",
-  "test:prod:allure": "set ENV=prod && npm run test:allure"
-},
+    "sanity:qa": "set ENV=qa && npm run sanity",
+    "sanity:staging": "set ENV=staging && npm run sanity",
+    "sanity:prod": "set ENV=prod && npm run sanity",
+
+    "regression:qa": "set ENV=qa && npm run regression",
+    "regression:staging": "set ENV=staging && npm run regression",
+    "regression:prod": "set ENV=prod && npm run regression",
+
+    "allure:clean": "rimraf allure-results allure-report",
+    "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+    "allure:open": "allure open ./allure-report",
+
+    "test:allure": "npm run allure:clean && npm run test && npm run allure:generate",
+    "sanity:allure": "npm run allure:clean && npm run sanity && npm run allure:generate",
+    "regression:allure": "npm run allure:clean && npm run regression && npm run allure:generate",
+
+    "test:qa:allure": "set ENV=qa && npm run test:allure",
+    "test:staging:allure": "set ENV=staging && npm run test:allure",
+    "test:prod:allure": "set ENV=prod && npm run test:allure",
+
+    "sanity:qa:allure": "set ENV=qa && npm run sanity:allure",
+    "sanity:staging:allure": "set ENV=staging && npm run sanity:allure",
+    "sanity:prod:allure": "set ENV=prod && npm run sanity:allure",
+
+    "regression:qa:allure": "set ENV=qa && npm run regression:allure",
+    "regression:staging:allure": "set ENV=staging && npm run regression:allure",
+    "regression:prod:allure": "set ENV=prod && npm run regression:allure"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

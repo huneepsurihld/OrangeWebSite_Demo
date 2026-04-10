@@ -1,6 +1,7 @@
-import {test as base} from "@playwright/test"
+import {test as base, expect} from "@playwright/test"
 import { createLog } from "./Logger"
 import {ENV,envConfig} from "../config/env"
+import path from "path"
 
 export const test=base.extend
 ({
@@ -26,6 +27,7 @@ export const test=base.extend
          logger.error(testInfo.error);
          }
         logger.info(`Test Finished: ${testInfo.title} | Status: ${testInfo.status}`)
+        
         await new Promise(resolve => setTimeout(resolve, 200));
         await testInfo.attach("Execution Log", {
         path: filePath,

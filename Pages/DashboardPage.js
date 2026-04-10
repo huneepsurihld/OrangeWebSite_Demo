@@ -11,6 +11,7 @@ export class DashboardPage extends WebBasePage {
     }
 
     async verifyDashboardheader() {
+       // await this.page.waitForLoadState("networkidle")
         await expect(this.header).toBeVisible();
         await expect(this.header).toHaveText("Dashboard");
     }

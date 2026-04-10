@@ -20,22 +20,21 @@ export class ForgotPasswordPage extends WebBasePage {
         await this.page.goto("auth/requestPasswordResetCode");
     }
 
-    async linkCheck() {
+  async linkCheck() {
         await this.link.click();
     }
 
-    async resetPassword(username) {
-        await this.username.fill(username);   
-        await Promise.all([
-            this.page.waitForNavigation(),
-            this.resetButton.click()
-        ]);
+  async resetPassword(username) {
+  await this.username.fill(username);
+  await this.resetButton.click();
     }
 
-    async verifyHeader() {
+
+   async verifyHeader() {
         await expect(this.header).toBeVisible();
         await expect(this.header).toHaveText("Reset Password");
     }
+
 
     async verifyResetSuccess() {
         await expect(this.resetPassLinkHeader).toBeVisible();
@@ -49,4 +48,5 @@ export class ForgotPasswordPage extends WebBasePage {
             this.cancelBtn.click()
         ]);
     }
+
 }
